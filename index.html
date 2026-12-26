@@ -25,12 +25,42 @@ if(!Object.values(d).some(o=>Object.keys(o).length))throw Error('ไม่พบ
 return d}
 $('run').onclick=()=>{try{data=parse($('src').value);$('yr').innerHTML=Object.keys(data).reverse().map(y=>'<option>'+y+'</option>').join('');$('mo').innerHTML='<option value="-1">ทั้งปี</option>'+months.map((m,i)=>'<option value="'+i+'">'+m+'</option>').join('');$('yr').hidden=$('mo').hidden=$('box').open=false;$('src').value=$('err').textContent='';draw()}catch(e){$('err').textContent=e.message}}
 $('yr').onchange=$('mo').onchange=draw
+function mapOf(v){
+const work=sum(v.slice(0,2)),pass=sum(v.slice(2,4)),all=work+pass
+if(!all)return ''
+let a=[...v.slice(0,4),work,pass,all],labels=['MOPH สุทธิ','Private','ดอกเบี้ย','เงินปันผล','งานโรงพยาบาล','ผลตอบแทน','รวมรายรับ'],c=[...colors,'#137b78','#be6835','#10353e'],p=[[105,99],[105,267],[105,435],[105,603],[427,183],[427,519],[760,351]],r=a.map(x=>110*Math.sqrt(Math.max(0,x)/all))
+let svg='<svg role="img" aria-label="แผนผังรายรับ Kritsada" viewBox="0 0 920 720" style="display:block;width:100%;min-width:620px;font:18px system-ui">'
+for(let i=0;i<6;i++){
+let j=i<4?4+Math.floor(i/2):6,[x,y]=p[i],[u,w]=p[j],h=(x+u)/2
+if(a[i]>0)svg+='<path fill="none" stroke="'+c[i]+'" opacity=".44" stroke-width="'+(1+42*a[i]/all)+'" d="M'+x+' '+y+' C'+h+' '+y+' '+h+' '+w+' '+u+' '+w+'"/>'
+}
+p.forEach(([x,y],i)=>{
+let size=r[i],inside=size>59,top=inside?y-8:y+size+22
+svg+='<g text-anchor="middle"><title>'+labels[i]+' '+fmt(a[i])+' บาท</title><circle cx="'+x+'" cy="'+y+'" r="'+size+'" fill="'+c[i]+'"/><g fill="'+(inside&&i!==2?'white':'#102f3c')+'" style="paint-order:stroke;stroke:'+(inside?c[i]:'white')+';stroke-width:4"><text x="'+x+'" y="'+top+'">'+labels[i]+'</text><text font-size="'+(i===6?23:17)+'" font-weight="700" x="'+x+'" y="'+(top+26)+'">'+fmt(a[i])+'</text></g></g>'
+})
+return '<section><h2>เส้นทางรายรับ · Kritsada</h2><small>พื้นที่วงกลมแปรตามยอดเงิน เส้นหนาขึ้นตามจำนวนเงิน · บาท</small><div style="overflow:auto">'+svg+'</svg></div></section>'
+}
 function draw(){
 let d=data[$('yr').value],m=+$('mo').value,rows=m<0?Object.values(d):[d[m]||[]],v=names.map((_,i)=>rows.some(r=>r[i]!=null)?sum(rows.map(r=>r[i])):null),work=sum(v.slice(0,2)),other=sum(v.slice(2,4)),all=work+other,peak=Math.max(1,...Object.values(d).map(r=>sum(r.slice(0,4)))),row=(n,x,c='',cls='')=>'<div class="row '+cls+'"><span>'+(c?'<i style="background:'+c+'"></i>':'')+n+'</span><b>'+fmt(x)+'</b></div>',list=(a,b)=>names.slice(a,b).map((n,i)=>row(n,v[a+i],colors[a+i])).join(''),total=(n,x)=>row(n,x,'','total'),count=rows.filter(r=>r.slice(0,4).some(x=>x!=null)).length
-$('out').innerHTML='<article><small>รายรับรวมที่บันทึก · บาท</small><strong>'+(count?'฿ '+fmt(all):'ยังไม่มีข้อมูล')+'</strong><div class="bar">'+colors.map((c,i)=>'<span style="background:'+c+';width:'+Math.max(0,v[i]*100/(all||1))+'%"></span>').join('')+'</div><small>มีรายรับบันทึกไว้ '+count+' เดือน　•　ยังไม่หักรายจ่าย</small></article>'+
+$('out').innerHTML='<article><small>รายรับรวมที่บันทึก · บาท</small><strong>'+(count?'฿ '+fmt(all):'ยังไม่มีข้อมูล')+'</strong><div class="bar">'+colors.map((c,i)=>'<span style="background:'+c+';width:'+Math.max(0,v[i]*100/(all||1))+'%"></span>').join('')+'</div><small>มีรายรับบันทึกไว้ '+count+' เดือน　•　ยังไม่หักรายจ่าย</small></article>'+mapOf(v)+
 '<div class="grid"><section><h2>โรงพยาบาล → Kritsada</h2>'+list(0,2)+total('รายได้จากงาน',work)+'</section><section><h2>ธนาคารและการลงทุน → รายรับ</h2>'+list(2,4)+total('ดอกเบี้ยและปันผล',other)+'</section></div>'+
 '<section><h2>รายรับรายเดือน</h2><small>เลือกแท่งเพื่อดูเดือนนั้น กดซ้ำเพื่อดูทั้งปี</small><div class="chart">'+months.map((n,i)=>'<button class="'+(i===m?'sel':'')+'" title="'+fmt(d[i]?sum(d[i].slice(0,4)):null)+'" onclick="pick('+i+')"><div>'+colors.map((c,j)=>'<span style="background:'+c+';height:'+Math.max(0,(d[i]?.[j]||0)*100/peak)+'%"></span>').join('')+'</div>'+n+'</button>').join('')+'</div></section>'+
 '<div class="grid"><section><h2>รัฐ → เงินออมที่หักไว้แล้ว</h2>'+list(4,6)+total('ยอดหักที่บันทึก',sum(v.slice(4,6)))+'<small>MOPH เป็นยอดสุทธิ จึงไม่หักซ้ำหรือบวกกลับในรายรับ</small></section><section><h2>เงินฝาก ↔ สหกรณ์</h2>'+list(6,10)+total('ฝากสุทธิในช่วงนี้',sum(v.slice(6)))+'<small>บวกคือฝาก ลบคือถอน แยกจากรายรับ</small></section></div>'+
 '<section><h2>ตรวจยอดตามชีต</h2><small>— หมายถึงไม่มีข้อมูล ยอดรวมใช้เฉพาะช่องที่บันทึก</small><div style="overflow:auto"><table><tr><th>เดือน</th>'+names.map(n=>'<th>'+n+'</th>').join('')+'<th>รายรับ</th></tr>'+months.map((n,i)=>{let r=d[i]||[];return m>=0&&m!==i?'':'<tr><td>'+n+'</td>'+names.map((_,j)=>'<td>'+fmt(r[j])+'</td>').join('')+'<td>'+fmt(r.slice(0,4).some(x=>x!=null)?sum(r.slice(0,4)):null)+'</td></tr>'}).join('')+'</table></div></section>'}
+if(typeof google!=='undefined'&&google.script?.run){
+$('box').hidden=true
+$('box').insertAdjacentHTML('beforebegin','<nav><small id="status"></small><button id="refresh">อ่านชีตใหม่</button></nav>')
+function refresh(){
+let y=$('yr').value,m=$('mo').value
+$('status').textContent='กำลังอ่าน Income …'
+$('refresh').disabled=true
+google.script.run.withFailureHandler(()=>{$('status').textContent='อ่านชีตไม่ได้ โปรดลองอีกครั้ง';$('refresh').disabled=false}).withSuccessHandler(t=>{
+$('refresh').disabled=false;$('src').value=t;$('err').textContent='';$('run').click()
+if(data[y]){$('yr').value=y;$('mo').value=m;draw()}
+$('status').textContent=$('err').textContent||'Income · อ่านเมื่อ '+new Date().toLocaleString('th-TH')
+}).income()
+}
+$('refresh').onclick=refresh;refresh()
+}
 function pick(i){$('mo').value=+$('mo').value===i?-1:i;draw()}
 </script></html>
