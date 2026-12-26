@@ -1,0 +1,36 @@
+<!doctype html><html lang="th"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>Income Flow</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f4;color:#142e39;margin:0 auto;padding:4vw;max-width:1200px;font:16px/1.6 system-ui;font-variant-numeric:tabular-nums}
+header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{margin-bottom:25px}h1,h2,p{margin:0}h1{font-size:30px}h2{font-size:19px}small,summary{color:#526d74}summary,button,select{cursor:pointer}button,select,textarea{padding:9px 15px;border:1px solid #ccdeda;border-radius:10px;font:inherit;color:inherit;background:white}button{background:#115952;color:white}textarea{display:block;width:100%;margin:12px 0}details,section{background:white;border-radius:20px;padding:22px;margin:16px 0}article{background:#10353e;color:white;border-radius:20px;padding:26px;margin:16px 0}article small{color:#bddece}strong{display:block;font-size:clamp(25px,5vw,46px)}.bar{display:flex;overflow:hidden;border-radius:8px;height:12px;margin:15px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid section{margin:0}.row{padding:9px 0;border-bottom:1px solid #eff3f2}.total{color:#087965;font-weight:bold}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}.chart{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:14px}.chart button{background:#eef5f4;color:#29454c;border:0;padding:5px 0;font-size:12px}.chart button:hover,.chart button.sel{outline:2px solid teal}.chart div{display:flex;flex-direction:column-reverse;height:140px;margin:0 15% 6px;overflow:hidden;border-radius:5px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}th,td{text-align:right;padding:9px;border-bottom:1px solid #edf1f0}th:first-child,td:first-child{position:sticky;left:0;background:white;text-align:left}#err{color:#b44}
+@media(max-width:730px){.grid{grid-template-columns:1fr}section,article,details{padding:15px}.chart{gap:2px}.chart button{font-size:10px}}
+</style>
+<header><div><small>●　INCOME FLOW</small><h1>เส้นทางรายรับ</h1></div><nav><select aria-label="ปี" id="yr" hidden></select><select aria-label="เดือน" id="mo" hidden></select></nav></header>
+<details open id="box"><summary>นำเข้า / อัปเดตจาก Google Sheets</summary><p>คัดลอกคอลัมน์ A–L ในแท็บ Income ตั้งแต่แถวแรกถึงปีล่าสุด แล้ววางด้านล่าง รวมแถวหัวปีด้วยทุกครั้ง</p><textarea id="src" rows="4" placeholder="วางข้อมูลจากชีตที่นี่"></textarea><nav><button id="run">แสดงสรุป</button><small>ข้อมูลอยู่ในหน้านี้เท่านั้น รีโหลดเพื่อล้างข้อมูล</small></nav><p id="err"></p></details><main id="out"></main>
+<script>
+const $=id=>document.getElementById(id),months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),names=['รัฐ · MOPH สุทธิ','เอกชน · Private','ดอกเบี้ย · Int','เงินปันผล · Dev','กบข.','ทุนเรือนหุ้น','N','C','NJ','YJ'],colors=['#20b99c','#6294ea','#f2b956','#d488c4'],fmt=x=>x==null?'—':(x/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),sum=a=>a.reduce((s,x)=>s+(x||0),0)
+let data={}
+function parse(t){
+let d={},y
+for(let line of t.split(/\r?\n/)){
+let a=line.split('\t').map(x=>x.trim().replace(/^"|"$/g,''))
+if(/^20\d\d$/.test(a[0])&&a[1]?.toUpperCase()==='MOPH'){y=a[0];d[y]??={};continue}
+let m=months.findIndex(x=>x.toLowerCase()===a[0].toLowerCase())
+if(!y||m<0)continue
+if(d[y][m])throw Error('เดือนซ้ำ '+y+' '+months[m])
+d[y][m]=[1,2,3,4,6,7,8,9,10,11].map(i=>{let s=a[i]?.replace(/[,฿\s]/g,'');if(!s||s==='-')return null
+if(!Number.isFinite(+s))throw Error('ตรวจสอบ '+y+' '+months[m]+' คอลัมน์ '+String.fromCharCode(65+i))
+return Math.round(+s*100)})
+}
+if(!Object.values(d).some(o=>Object.keys(o).length))throw Error('ไม่พบหัวปีและเดือน กรุณาคัดลอกตั้งแต่ A1')
+return d}
+$('run').onclick=()=>{try{data=parse($('src').value);$('yr').innerHTML=Object.keys(data).reverse().map(y=>'<option>'+y+'</option>').join('');$('mo').innerHTML='<option value="-1">ทั้งปี</option>'+months.map((m,i)=>'<option value="'+i+'">'+m+'</option>').join('');$('yr').hidden=$('mo').hidden=$('box').open=false;$('src').value=$('err').textContent='';draw()}catch(e){$('err').textContent=e.message}}
+$('yr').onchange=$('mo').onchange=draw
+function draw(){
+let d=data[$('yr').value],m=+$('mo').value,rows=m<0?Object.values(d):[d[m]||[]],v=names.map((_,i)=>rows.some(r=>r[i]!=null)?sum(rows.map(r=>r[i])):null),work=sum(v.slice(0,2)),other=sum(v.slice(2,4)),all=work+other,peak=Math.max(1,...Object.values(d).map(r=>sum(r.slice(0,4)))),row=(n,x,c='',cls='')=>'<div class="row '+cls+'"><span>'+(c?'<i style="background:'+c+'"></i>':'')+n+'</span><b>'+fmt(x)+'</b></div>',list=(a,b)=>names.slice(a,b).map((n,i)=>row(n,v[a+i],colors[a+i])).join(''),total=(n,x)=>row(n,x,'','total'),count=rows.filter(r=>r.slice(0,4).some(x=>x!=null)).length
+$('out').innerHTML='<article><small>รายรับรวมที่บันทึก · บาท</small><strong>'+(count?'฿ '+fmt(all):'ยังไม่มีข้อมูล')+'</strong><div class="bar">'+colors.map((c,i)=>'<span style="background:'+c+';width:'+Math.max(0,v[i]*100/(all||1))+'%"></span>').join('')+'</div><small>มีรายรับบันทึกไว้ '+count+' เดือน　•　ยังไม่หักรายจ่าย</small></article>'+
+'<div class="grid"><section><h2>โรงพยาบาล → Kritsada</h2>'+list(0,2)+total('รายได้จากงาน',work)+'</section><section><h2>ธนาคารและการลงทุน → รายรับ</h2>'+list(2,4)+total('ดอกเบี้ยและปันผล',other)+'</section></div>'+
+'<section><h2>รายรับรายเดือน</h2><small>เลือกแท่งเพื่อดูเดือนนั้น กดซ้ำเพื่อดูทั้งปี</small><div class="chart">'+months.map((n,i)=>'<button class="'+(i===m?'sel':'')+'" title="'+fmt(d[i]?sum(d[i].slice(0,4)):null)+'" onclick="pick('+i+')"><div>'+colors.map((c,j)=>'<span style="background:'+c+';height:'+Math.max(0,(d[i]?.[j]||0)*100/peak)+'%"></span>').join('')+'</div>'+n+'</button>').join('')+'</div></section>'+
+'<div class="grid"><section><h2>รัฐ → เงินออมที่หักไว้แล้ว</h2>'+list(4,6)+total('ยอดหักที่บันทึก',sum(v.slice(4,6)))+'<small>MOPH เป็นยอดสุทธิ จึงไม่หักซ้ำหรือบวกกลับในรายรับ</small></section><section><h2>เงินฝาก ↔ สหกรณ์</h2>'+list(6,10)+total('ฝากสุทธิในช่วงนี้',sum(v.slice(6)))+'<small>บวกคือฝาก ลบคือถอน แยกจากรายรับ</small></section></div>'+
+'<section><h2>ตรวจยอดตามชีต</h2><small>— หมายถึงไม่มีข้อมูล ยอดรวมใช้เฉพาะช่องที่บันทึก</small><div style="overflow:auto"><table><tr><th>เดือน</th>'+names.map(n=>'<th>'+n+'</th>').join('')+'<th>รายรับ</th></tr>'+months.map((n,i)=>{let r=d[i]||[];return m>=0&&m!==i?'':'<tr><td>'+n+'</td>'+names.map((_,j)=>'<td>'+fmt(r[j])+'</td>').join('')+'<td>'+fmt(r.slice(0,4).some(x=>x!=null)?sum(r.slice(0,4)):null)+'</td></tr>'}).join('')+'</table></div></section>'}
+function pick(i){$('mo').value=+$('mo').value===i?-1:i;draw()}
+</script></html>
