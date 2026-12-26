@@ -3,16 +3,17 @@
 *{box-sizing:border-box}body{background:#f2f5f4;color:#142e39;margin:0 auto;padding:4vw;max-width:1200px;font:16px/1.6 system-ui;font-variant-numeric:tabular-nums}
 header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{margin-bottom:25px}h1,h2,p{margin:0}h1{font-size:30px}h2{font-size:19px}small,summary{color:#526d74}summary,button,select{cursor:pointer}button,select,textarea{padding:9px 15px;border:1px solid #ccdeda;border-radius:10px;font:inherit;color:inherit;background:white}button{background:#115952;color:white}textarea{display:block;width:100%;margin:12px 0}details,section{background:white;border-radius:20px;padding:22px;margin:16px 0}article{background:#10353e;color:white;border-radius:20px;padding:26px;margin:16px 0}article small{color:#bddece}strong{display:block;font-size:clamp(25px,5vw,46px)}.bar{display:flex;overflow:hidden;border-radius:8px;height:12px;margin:15px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid section{margin:0}.row{padding:9px 0;border-bottom:1px solid #eff3f2}.total{color:#087965;font-weight:bold}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}.chart{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:14px}.chart button{background:#eef5f4;color:#29454c;border:0;padding:5px 0;font-size:12px}.chart button:hover,.chart button.sel{outline:2px solid teal}.chart div{display:flex;flex-direction:column-reverse;height:140px;margin:0 15% 6px;overflow:hidden;border-radius:5px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}th,td{text-align:right;padding:9px;border-bottom:1px solid #edf1f0}th:first-child,td:first-child{position:sticky;left:0;background:white;text-align:left}#err{color:#b44}
 @media(max-width:730px){.grid{grid-template-columns:1fr}section,article,details{padding:15px}.chart{gap:2px}.chart button{font-size:10px}}
-</style><style>
+.tabs{flex-wrap:wrap}.tabs button{min-width:85px}</style><style>
 body{padding:2vw 4vw}header{margin:8px 0 14px}.tabs{display:flex;gap:5px;background:#e1ebe9;padding:5px;border-radius:15px;margin:14px 0}.tabs button{flex:1;background:none;color:#35535a;padding:10px 3px;border:0;font-weight:600}.tabs .on{background:#10353e;color:white}.tree{display:flex;align-items:center;justify-content:center;padding:24px 0;gap:0}.kids{display:grid;gap:14px;flex:1;position:relative;padding-left:34px}.branch{position:relative;display:flex;align-items:center;flex:1}.kids>.branch:before{content:"";position:absolute;left:-17px;width:16px;top:50%;border-top:3px solid #80ada9}.kids>.branch:after{content:"";position:absolute;left:-18px;top:-7px;bottom:-7px;border-left:3px solid #80ada9}.kids>.branch:first-child:after{top:50%}.kids>.branch:last-child:after{bottom:50%}.kids:before{content:"";position:absolute;top:50%;width:18px;border-top:3px solid #80ada9}.node{position:relative;background:#f5f9f8;color:#123b45;text-align:left;flex:1;padding:14px;border:1px solid #cde1de;border-radius:15px;min-width:0}.node b,.node span{display:block}.node span{font-size:14px}.node b{font-size:clamp(15px,1.6vw,22px)}.node small{font-size:12px}.node em{display:block;margin-top:9px;border-radius:7px;background:var(--ink);height:8px;width:var(--w)}.node i{background:var(--ink);width:var(--d);height:var(--d);vertical-align:middle}.node:hover{box-shadow:0 0 0 2px #4ea99b}.node.primary{background:#113945;color:white}.primary small{color:#b5ddd9}.tree>.branch>.kids{flex:2.2}.tree>.branch>.kids>.branch>.kids{flex:1.1}.tip{background:#fff5df;color:#80551b;padding:13px;border-radius:12px;margin-top:12px}.tip button{padding:5px 10px;margin:3px 6px}.sub{margin:10px 0}.sub button{font-size:14px}section{margin:12px 0}
 @media(max-width:820px){.tree,.branch{display:block}.kids{padding:12px 0 0 22px;gap:10px}.kids:before{display:none}.kids>.branch:after,.kids>.branch:first-child:after{top:-12px;left:-14px;bottom:-2px}.kids>.branch:last-child:after{bottom:calc(100% - 27px)}.kids>.branch:before{top:26px;left:-14px;width:14px}.node{width:100%;padding:9px 11px}.node b{float:right;font-size:16px}.node span{display:inline}.node small{display:block;clear:both}.node em{height:5px;margin-top:5px}.tabs button{font-size:14px}.tree{padding:10px 0}h1{font-size:23px}header{gap:5px}select{padding:6px}#refresh{font-size:13px;padding:6px}}
 </style>
 <header><div><small>●　INCOME FLOW</small><h1>เส้นทางเงิน</h1></div><nav><select aria-label="ปี" id="yr" hidden></select><select aria-label="เดือน" id="mo" hidden></select></nav></header>
-<details open id="box"><summary>นำเข้า / อัปเดตจาก Google Sheets</summary><p>คัดลอกคอลัมน์ A–L ในแท็บ Income ตั้งแต่แถวแรกถึงปีล่าสุด แล้ววางด้านล่าง รวมแถวหัวปีด้วยทุกครั้ง</p><textarea id="src" rows="4" placeholder="วางข้อมูลจากชีตที่นี่"></textarea><nav><button id="run">แสดงสรุป</button><small>ข้อมูลอยู่ในหน้านี้เท่านั้น รีโหลดเพื่อล้างข้อมูล</small></nav><p id="err"></p></details><main id="out"></main>
+<details open id="box"><summary>นำเข้า / อัปเดตจาก Google Sheets</summary><p>คัดลอกคอลัมน์ A–N ในแท็บ Income ตั้งแต่แถวแรกถึงปีล่าสุด แล้ววางด้านล่าง รวมแถวหัวปีด้วยทุกครั้ง</p><textarea id="src" rows="4" placeholder="วางข้อมูลจากชีตที่นี่"></textarea><nav><button id="run">แสดงสรุป</button><small>ข้อมูลอยู่ในหน้านี้เท่านั้น รีโหลดเพื่อล้างข้อมูล</small></nav><p id="err"></p></details><main id="out"></main>
 <script>
 const $=id=>document.getElementById(id),months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),names=['รัฐ · MOPH สุทธิ','เอกชน · Private','ดอกเบี้ย · Int','เงินปันผล · Dev','กบข.','ทุนเรือนหุ้น','N','C','NJ','YJ'],colors=['#20b99c','#6294ea','#f2b956','#d488c4'],fmt=x=>x==null?'—':(x/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),sum=a=>a.reduce((s,x)=>s+(x||0),0)
 let data={}
-function parse(t){
+let fund=[],splitFund={}
+function parse(t){fund=[];
 let d={},y;balances={}
 for(let line of t.split(/\r?\n/)){
 let a=line.split('\t').map(x=>x.trim().replace(/^"|"$/g,''))
@@ -20,6 +21,7 @@ if(/^20\d\d$/.test(a[0])&&a[1]?.toUpperCase()==='MOPH'){y=a[0];d[y]??={};continu
 if(y&&a[0]==='Average'&&a[6]){balances[y]=[6,7,8,9,10,11].map(i=>Math.round(100*Number((a[i]||'0').replace(/,/g,''))));continue}
 let m=months.findIndex(x=>x.toLowerCase()===a[0].toLowerCase())
 if(!y||m<0)continue
+if(a[13]&&Number(a[13].replace(/,/g,'')))fund.push({k:+y*12+m,x:Math.round(Number(a[13].replace(/,/g,''))*100)})
 if(d[y][m])throw Error('เดือนซ้ำ '+y+' '+months[m])
 d[y][m]=[1,2,3,4,6,7,8,9,10,11].map(i=>{let s=a[i]?.replace(/[,฿\s]/g,'');if(!s||s==='-')return null
 if(!Number.isFinite(+s))throw Error('ตรวจสอบ '+y+' '+months[m]+' คอลัมน์ '+String.fromCharCode(65+i))
@@ -38,6 +40,21 @@ const node=(title,x,n,hint='',ink='#16ab94',kids='',primary=false)=>{
 let q=Math.min(1,Math.abs(x||0)/max)
 return '<div class="branch"><button onclick="jump('+n+')" class="node '+(primary?'primary':'')+'" style="--ink:'+ink+';--w:'+100*q+'%;--d:'+Math.sqrt(q)*24+'px"><span><i></i>'+title+'</span><b>'+fmt(x)+'</b><small>'+hint+'</small><em></em></button>'+(kids?'<div class="kids">'+kids+'</div>':'')+'</div>'}
 let peak=Math.max(1,...rows.map(r=>sum(r.slice(0,4))));let tree='',tip='',title='',blue='#598ddc',gold='#e8a337',purple='#ac83c9',green='#16ab94',cs=[green,blue,gold,purple],row=(n,x)=>'<div class="row"><span>'+n+'</span><b>'+fmt(x)+'</b></div>',people=['N','C','NJ','YJ'],extra=''
+let cutoff=+y*12+(m<0?11:m),capital=sum(fund.filter(f=>f.k<=cutoff).map(f=>f.x)),history=[]
+for(let yr of Object.keys(data))for(let mon of [0,6]){
+let k=+yr*12+mon,dev=data[yr][mon]?.[3]
+if(k>cutoff||!fund.some(f=>f.k<=k)||dev==null)continue
+let x=splitFund[yr+'-'+mon]??dev
+history.push({yr,mon,x:x<=dev?x:null,dev})
+}
+let period=history.filter(h=>h.yr===y&&(m<0||h.mon===m)),pay=sum(period.map(h=>h.x)),acc=sum(history.map(h=>h.x))
+if(view===4){
+title='วายุภักษ์ 1 · ปันผลปีละ 2 รอบ'
+max=Math.max(1,capital)
+tree=node('เงินลงทุน',capital,1,'ต้นทุนจากชีต · ไม่ใช่มูลค่าตลาด',blue,node('ปันผล '+label,pay,3,'รวมใน Dev แล้ว ›',gold,[0,6].filter(i=>m<0||m===i).map(i=>node(i?'กรกฎาคม':'มกราคม',period.find(h=>h.mon===i)?.x,3,'ดูรายรับ ›',green)).join('')),true)
+tip='แยกจาก Dev เดือนมกราคมและกรกฎาคมหลังลงทุน ยอดงวดที่มีปันผลหลายแหล่งต้องแยกตามรายการจริง เงินต้นไม่รวมในรายรับ'
+extra='<h2>ประวัติจนถึง '+label+'</h2>'+fund.filter(f=>f.k<=cutoff).map(f=>row('ลงทุน · '+months[f.k%12]+' '+Math.floor(f.k/12),f.x)).join('')+history.map(h=>row((h.mon?'ก.ค. ':'ม.ค. ')+h.yr+(h.x!==h.dev?' · Dev อื่น '+fmt(h.dev-h.x):''),h.x)).join('')+row('ปันผลสะสม',acc)
+}
 if(view===0){
 title='เงินจากโรงพยาบาลรัฐไปไหน'
 tree=node('MOPH ก่อนหัก',v[0]==null?null:gross,3,'คำนวณจากยอดที่มี',green,
@@ -58,12 +75,14 @@ tree=node('ยอดสะสมรวม',coop,1,'กลับไป Saving ›
 tip='การโยกส่วนแบ่งระหว่างคนไม่เพิ่มยอดเงินในบัญชี เช่น ลด N และเพิ่ม NJ เท่ากัน ยอดฝากสุทธิเป็นศูนย์'
 extra='<h2>ความเคลื่อนไหว · '+label+'</h2>'+people.map((n,i)=>row(n,v[i+6])).join('')+row('ฝาก − ถอน สุทธิ',net)
 }
+if(view===1&&capital)extra+='<button class="sub" onclick="jump(4)">เงินลงทุนแยก · วายุภักษ์ 1　'+fmt(capital)+' ›</button>'
 if(view===3){
+extra='<h2>แยกเงินปันผล</h2>'+row('วายุภักษ์ 1',pay)+row('ทุนเรือนหุ้น ต.ค.',m<0||m===9?oct:0)+row('ปันผลอื่น', (v[3]||0)-pay-(m<0||m===9?oct:0))+'<button onclick="jump(4)">ดูวายุภักษ์ 1 ›</button>'
 title='รายรับของ Kritsada'
-tree=node('รายรับรวม',all,0,'ไม่รวมเงินฝาก',green,node('รายได้จากงาน',work,0,'ดู MOPH ›',blue,node('MOPH สุทธิ',v[0],0,'หลังหักเงินออม',green)+node('Private',v[1],3,'โรงพยาบาลเอกชน',blue))+node('ผลตอบแทน',sum(v.slice(2,4)),1,'ดูเงินออม ›',gold,node('ดอกเบี้ย',v[2],3,'ธนาคาร',gold)+node('เงินปันผล',v[3],1,'รวม Dev ทุกแหล่ง',purple)),true)
+tree=node('รายรับรวม',all,0,'ไม่รวมเงินฝาก',green,node('รายได้จากงาน',work,0,'ดู MOPH ›',blue,node('MOPH สุทธิ',v[0],0,'หลังหักเงินออม',green)+node('Private',v[1],3,'โรงพยาบาลเอกชน',blue))+node('ผลตอบแทน',sum(v.slice(2,4)),1,'ดูเงินออม ›',gold,node('ดอกเบี้ย',v[2],3,'ธนาคาร',gold)+node('เงินปันผล',v[3],4,'แยกวายุภักษ์ ›',purple)),true)
 tip='ยอด MOPH เป็นเงินหลังหัก กบข. และทุนเรือนหุ้นแล้ว จึงไม่หักซ้ำ'
 }
-$('out').innerHTML='<div class="tabs">'+['MOPH','Saving','สหกรณ์','รายรับรวม'].map((n,i)=>'<button class="'+(view===i?'on':'')+'" onclick="jump('+i+')">'+n+'</button>').join('')+'</div><section><nav><h2>'+title+'</h2><small>'+label+' · บาท</small></nav><div class="tree">'+tree+'</div><small>แตะกล่องเพื่อดูรายละเอียด · ขนาดจุดและความยาวแถบเทียบตามยอดเงิน · — ไม่มีข้อมูล</small><div class="tip">'+tip+'</div>'+extra+'</section>'+(view===3?'<section><h2>รายรับรายเดือน</h2><small>เลือกแท่งเพื่อดูเดือนนั้น กดซ้ำเพื่อดูทั้งปี</small><div class="chart">'+months.map((n,i)=>'<button class="'+(i===m?'sel':'')+'" title="'+fmt(d[i]?sum(d[i].slice(0,4)):null)+'" onclick="pick('+i+')"><div>'+colors.map((c,j)=>'<span style="background:'+c+';height:'+Math.max(0,(d[i]?.[j]||0)*100/peak)+'%"></span>').join('')+'</div>'+n+'</button>').join('')+'</div></section>':'')
+$('out').innerHTML='<div class="tabs">'+['MOPH','Saving','สหกรณ์','รายรับรวม','วายุภักษ์ 1'].map((n,i)=>'<button class="'+(view===i?'on':'')+'" onclick="jump('+i+')">'+n+'</button>').join('')+'</div><section><nav><h2>'+title+'</h2><small>'+label+' · บาท</small></nav><div class="tree">'+tree+'</div><small>แตะกล่องเพื่อดูรายละเอียด · ขนาดจุดและความยาวแถบเทียบตามยอดเงิน · — ไม่มีข้อมูล</small><div class="tip">'+tip+'</div>'+extra+'</section>'+(view===3?'<section><h2>รายรับรายเดือน</h2><small>เลือกแท่งเพื่อดูเดือนนั้น กดซ้ำเพื่อดูทั้งปี</small><div class="chart">'+months.map((n,i)=>'<button class="'+(i===m?'sel':'')+'" title="'+fmt(d[i]?sum(d[i].slice(0,4)):null)+'" onclick="pick('+i+')"><div>'+colors.map((c,j)=>'<span style="background:'+c+';height:'+Math.max(0,(d[i]?.[j]||0)*100/peak)+'%"></span>').join('')+'</div>'+n+'</button>').join('')+'</div></section>':'')
 }
 if(typeof google!=='undefined'&&google.script?.run){
 $('box').hidden=true
