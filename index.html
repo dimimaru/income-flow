@@ -3,17 +3,21 @@
 *{box-sizing:border-box}body{background:#f2f5f4;color:#142e39;margin:0 auto;padding:4vw;max-width:1200px;font:16px/1.6 system-ui;font-variant-numeric:tabular-nums}
 header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{margin-bottom:25px}h1,h2,p{margin:0}h1{font-size:30px}h2{font-size:19px}small,summary{color:#526d74}summary,button,select{cursor:pointer}button,select,textarea{padding:9px 15px;border:1px solid #ccdeda;border-radius:10px;font:inherit;color:inherit;background:white}button{background:#115952;color:white}textarea{display:block;width:100%;margin:12px 0}details,section{background:white;border-radius:20px;padding:22px;margin:16px 0}article{background:#10353e;color:white;border-radius:20px;padding:26px;margin:16px 0}article small{color:#bddece}strong{display:block;font-size:clamp(25px,5vw,46px)}.bar{display:flex;overflow:hidden;border-radius:8px;height:12px;margin:15px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid section{margin:0}.row{padding:9px 0;border-bottom:1px solid #eff3f2}.total{color:#087965;font-weight:bold}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}.chart{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:14px}.chart button{background:#eef5f4;color:#29454c;border:0;padding:5px 0;font-size:12px}.chart button:hover,.chart button.sel{outline:2px solid teal}.chart div{display:flex;flex-direction:column-reverse;height:140px;margin:0 15% 6px;overflow:hidden;border-radius:5px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}th,td{text-align:right;padding:9px;border-bottom:1px solid #edf1f0}th:first-child,td:first-child{position:sticky;left:0;background:white;text-align:left}#err{color:#b44}
 @media(max-width:730px){.grid{grid-template-columns:1fr}section,article,details{padding:15px}.chart{gap:2px}.chart button{font-size:10px}}
+</style><style>
+body{padding:2vw 4vw}header{margin:8px 0 14px}.tabs{display:flex;gap:5px;background:#e1ebe9;padding:5px;border-radius:15px;margin:14px 0}.tabs button{flex:1;background:none;color:#35535a;padding:10px 3px;border:0;font-weight:600}.tabs .on{background:#10353e;color:white}.tree{display:flex;align-items:center;justify-content:center;padding:24px 0;gap:0}.kids{display:grid;gap:14px;flex:1;position:relative;padding-left:34px}.branch{position:relative;display:flex;align-items:center;flex:1}.kids>.branch:before{content:"";position:absolute;left:-17px;width:16px;top:50%;border-top:3px solid #80ada9}.kids>.branch:after{content:"";position:absolute;left:-18px;top:-7px;bottom:-7px;border-left:3px solid #80ada9}.kids>.branch:first-child:after{top:50%}.kids>.branch:last-child:after{bottom:50%}.kids:before{content:"";position:absolute;top:50%;width:18px;border-top:3px solid #80ada9}.node{position:relative;background:#f5f9f8;color:#123b45;text-align:left;flex:1;padding:14px;border:1px solid #cde1de;border-radius:15px;min-width:0}.node b,.node span{display:block}.node span{font-size:14px}.node b{font-size:clamp(15px,1.6vw,22px)}.node small{font-size:12px}.node em{display:block;margin-top:9px;border-radius:7px;background:var(--ink);height:8px;width:var(--w)}.node i{background:var(--ink);width:var(--d);height:var(--d);vertical-align:middle}.node:hover{box-shadow:0 0 0 2px #4ea99b}.node.primary{background:#113945;color:white}.primary small{color:#b5ddd9}.tree>.branch>.kids{flex:2.2}.tree>.branch>.kids>.branch>.kids{flex:1.1}.tip{background:#fff5df;color:#80551b;padding:13px;border-radius:12px;margin-top:12px}.tip button{padding:5px 10px;margin:3px 6px}.sub{margin:10px 0}.sub button{font-size:14px}section{margin:12px 0}
+@media(max-width:820px){.tree,.branch{display:block}.kids{padding:12px 0 0 22px;gap:10px}.kids:before{display:none}.kids>.branch:after,.kids>.branch:first-child:after{top:-12px;left:-14px;bottom:-2px}.kids>.branch:last-child:after{bottom:calc(100% - 27px)}.kids>.branch:before{top:26px;left:-14px;width:14px}.node{width:100%;padding:9px 11px}.node b{float:right;font-size:16px}.node span{display:inline}.node small{display:block;clear:both}.node em{height:5px;margin-top:5px}.tabs button{font-size:14px}.tree{padding:10px 0}h1{font-size:23px}header{gap:5px}select{padding:6px}#refresh{font-size:13px;padding:6px}}
 </style>
-<header><div><small>●　INCOME FLOW</small><h1>เส้นทางรายรับ</h1></div><nav><select aria-label="ปี" id="yr" hidden></select><select aria-label="เดือน" id="mo" hidden></select></nav></header>
+<header><div><small>●　INCOME FLOW</small><h1>เส้นทางเงิน</h1></div><nav><select aria-label="ปี" id="yr" hidden></select><select aria-label="เดือน" id="mo" hidden></select></nav></header>
 <details open id="box"><summary>นำเข้า / อัปเดตจาก Google Sheets</summary><p>คัดลอกคอลัมน์ A–L ในแท็บ Income ตั้งแต่แถวแรกถึงปีล่าสุด แล้ววางด้านล่าง รวมแถวหัวปีด้วยทุกครั้ง</p><textarea id="src" rows="4" placeholder="วางข้อมูลจากชีตที่นี่"></textarea><nav><button id="run">แสดงสรุป</button><small>ข้อมูลอยู่ในหน้านี้เท่านั้น รีโหลดเพื่อล้างข้อมูล</small></nav><p id="err"></p></details><main id="out"></main>
 <script>
 const $=id=>document.getElementById(id),months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),names=['รัฐ · MOPH สุทธิ','เอกชน · Private','ดอกเบี้ย · Int','เงินปันผล · Dev','กบข.','ทุนเรือนหุ้น','N','C','NJ','YJ'],colors=['#20b99c','#6294ea','#f2b956','#d488c4'],fmt=x=>x==null?'—':(x/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),sum=a=>a.reduce((s,x)=>s+(x||0),0)
 let data={}
 function parse(t){
-let d={},y
+let d={},y;balances={}
 for(let line of t.split(/\r?\n/)){
 let a=line.split('\t').map(x=>x.trim().replace(/^"|"$/g,''))
 if(/^20\d\d$/.test(a[0])&&a[1]?.toUpperCase()==='MOPH'){y=a[0];d[y]??={};continue}
+if(y&&a[0]==='Average'&&a[6]){balances[y]=[6,7,8,9,10,11].map(i=>Math.round(100*Number((a[i]||'0').replace(/,/g,''))));continue}
 let m=months.findIndex(x=>x.toLowerCase()===a[0].toLowerCase())
 if(!y||m<0)continue
 if(d[y][m])throw Error('เดือนซ้ำ '+y+' '+months[m])
@@ -25,28 +29,42 @@ if(!Object.values(d).some(o=>Object.keys(o).length))throw Error('ไม่พบ
 return d}
 $('run').onclick=()=>{try{data=parse($('src').value);$('yr').innerHTML=Object.keys(data).reverse().map(y=>'<option>'+y+'</option>').join('');$('mo').innerHTML='<option value="-1">ทั้งปี</option>'+months.map((m,i)=>'<option value="'+i+'">'+m+'</option>').join('');$('yr').hidden=$('mo').hidden=$('box').open=false;$('src').value=$('err').textContent='';draw()}catch(e){$('err').textContent=e.message}}
 $('yr').onchange=$('mo').onchange=draw
-function mapOf(v){
-const work=sum(v.slice(0,2)),pass=sum(v.slice(2,4)),all=work+pass
-if(!all)return ''
-let a=[...v.slice(0,4),work,pass,all],labels=['MOPH สุทธิ','Private','ดอกเบี้ย','เงินปันผล','งานโรงพยาบาล','ผลตอบแทน','รวมรายรับ'],c=[...colors,'#137b78','#be6835','#10353e'],p=[[105,99],[105,267],[105,435],[105,603],[427,183],[427,519],[760,351]],r=a.map(x=>110*Math.sqrt(Math.max(0,x)/all))
-let svg='<svg role="img" aria-label="แผนผังรายรับ Kritsada" viewBox="0 0 920 720" style="display:block;width:100%;min-width:620px;font:18px system-ui">'
-for(let i=0;i<6;i++){
-let j=i<4?4+Math.floor(i/2):6,[x,y]=p[i],[u,w]=p[j],h=(x+u)/2
-if(a[i]>0)svg+='<path fill="none" stroke="'+c[i]+'" opacity=".44" stroke-width="'+(1+42*a[i]/all)+'" d="M'+x+' '+y+' C'+h+' '+y+' '+h+' '+w+' '+u+' '+w+'"/>'
-}
-p.forEach(([x,y],i)=>{
-let size=r[i],inside=size>59,top=inside?y-8:y+size+22
-svg+='<g text-anchor="middle"><title>'+labels[i]+' '+fmt(a[i])+' บาท</title><circle cx="'+x+'" cy="'+y+'" r="'+size+'" fill="'+c[i]+'"/><g fill="'+(inside&&i!==2?'white':'#102f3c')+'" style="paint-order:stroke;stroke:'+(inside?c[i]:'white')+';stroke-width:4"><text x="'+x+'" y="'+top+'">'+labels[i]+'</text><text font-size="'+(i===6?23:17)+'" font-weight="700" x="'+x+'" y="'+(top+26)+'">'+fmt(a[i])+'</text></g></g>'
-})
-return '<section><h2>เส้นทางรายรับ · Kritsada</h2><small>พื้นที่วงกลมแปรตามยอดเงิน เส้นหนาขึ้นตามจำนวนเงิน · บาท</small><div style="overflow:auto">'+svg+'</svg></div></section>'
-}
+let view=0,balances={}
+function jump(n){view=n;draw()}
 function draw(){
-let d=data[$('yr').value],m=+$('mo').value,rows=m<0?Object.values(d):[d[m]||[]],v=names.map((_,i)=>rows.some(r=>r[i]!=null)?sum(rows.map(r=>r[i])):null),work=sum(v.slice(0,2)),other=sum(v.slice(2,4)),all=work+other,peak=Math.max(1,...Object.values(d).map(r=>sum(r.slice(0,4)))),row=(n,x,c='',cls='')=>'<div class="row '+cls+'"><span>'+(c?'<i style="background:'+c+'"></i>':'')+n+'</span><b>'+fmt(x)+'</b></div>',list=(a,b)=>names.slice(a,b).map((n,i)=>row(n,v[a+i],colors[a+i])).join(''),total=(n,x)=>row(n,x,'','total'),count=rows.filter(r=>r.slice(0,4).some(x=>x!=null)).length
-$('out').innerHTML='<article><small>รายรับรวมที่บันทึก · บาท</small><strong>'+(count?'฿ '+fmt(all):'ยังไม่มีข้อมูล')+'</strong><div class="bar">'+colors.map((c,i)=>'<span style="background:'+c+';width:'+Math.max(0,v[i]*100/(all||1))+'%"></span>').join('')+'</div><small>มีรายรับบันทึกไว้ '+count+' เดือน　•　ยังไม่หักรายจ่าย</small></article>'+mapOf(v)+
-'<div class="grid"><section><h2>โรงพยาบาล → Kritsada</h2>'+list(0,2)+total('รายได้จากงาน',work)+'</section><section><h2>ธนาคารและการลงทุน → รายรับ</h2>'+list(2,4)+total('ดอกเบี้ยและปันผล',other)+'</section></div>'+
-'<section><h2>รายรับรายเดือน</h2><small>เลือกแท่งเพื่อดูเดือนนั้น กดซ้ำเพื่อดูทั้งปี</small><div class="chart">'+months.map((n,i)=>'<button class="'+(i===m?'sel':'')+'" title="'+fmt(d[i]?sum(d[i].slice(0,4)):null)+'" onclick="pick('+i+')"><div>'+colors.map((c,j)=>'<span style="background:'+c+';height:'+Math.max(0,(d[i]?.[j]||0)*100/peak)+'%"></span>').join('')+'</div>'+n+'</button>').join('')+'</div></section>'+
-'<div class="grid"><section><h2>รัฐ → เงินออมที่หักไว้แล้ว</h2>'+list(4,6)+total('ยอดหักที่บันทึก',sum(v.slice(4,6)))+'<small>MOPH เป็นยอดสุทธิ จึงไม่หักซ้ำหรือบวกกลับในรายรับ</small></section><section><h2>เงินฝาก ↔ สหกรณ์</h2>'+list(6,10)+total('ฝากสุทธิในช่วงนี้',sum(v.slice(6)))+'<small>บวกคือฝาก ลบคือถอน แยกจากรายรับ</small></section></div>'+
-'<section><h2>ตรวจยอดตามชีต</h2><small>— หมายถึงไม่มีข้อมูล ยอดรวมใช้เฉพาะช่องที่บันทึก</small><div style="overflow:auto"><table><tr><th>เดือน</th>'+names.map(n=>'<th>'+n+'</th>').join('')+'<th>รายรับ</th></tr>'+months.map((n,i)=>{let r=d[i]||[];return m>=0&&m!==i?'':'<tr><td>'+n+'</td>'+names.map((_,j)=>'<td>'+fmt(r[j])+'</td>').join('')+'<td>'+fmt(r.slice(0,4).some(x=>x!=null)?sum(r.slice(0,4)):null)+'</td></tr>'}).join('')+'</table></div></section>'}
+let y=$('yr').value,m=+$('mo').value,d=data[y],rows=Object.values(d),range=m<0?rows:[d[m]||[]],tot=rs=>names.map((_,i)=>rs.some(r=>r[i]!=null)?sum(rs.map(r=>r[i])):null),v=tot(range),annual=tot(rows),prev=balances[y-1]||[0,0,0,0,0,0],end=balances[y],oct=d[9]?.[3]||0,back=!!(oct&&end&&end[1]-prev[1]-annual[5]===oct),net=sum(v.slice(6)),work=sum(v.slice(0,2)),all=sum(v.slice(0,4)),ded=sum(v.slice(4,6)),gross=(v[0]||0)+ded
+let upto=tot(Object.entries(d).filter(([k])=>m<0||+k<=m).map(([,r])=>r)),bal=m<0&&end?end:prev.map((x,i)=>x+(upto[i+4]||0)+(i===1&&back&&m>=9?oct:0)),coop=sum(bal.slice(2)),saving=sum(bal),max=Math.max(1,view===0?gross:view===1?saving:view===2?coop:all,...v.map(Math.abs)),label=m<0?'ปี '+y:months[m]+' '+y
+const node=(title,x,n,hint='',ink='#16ab94',kids='',primary=false)=>{
+let q=Math.min(1,Math.abs(x||0)/max)
+return '<div class="branch"><button onclick="jump('+n+')" class="node '+(primary?'primary':'')+'" style="--ink:'+ink+';--w:'+100*q+'%;--d:'+Math.sqrt(q)*24+'px"><span><i></i>'+title+'</span><b>'+fmt(x)+'</b><small>'+hint+'</small><em></em></button>'+(kids?'<div class="kids">'+kids+'</div>':'')+'</div>'}
+let peak=Math.max(1,...rows.map(r=>sum(r.slice(0,4))));let tree='',tip='',title='',blue='#598ddc',gold='#e8a337',purple='#ac83c9',green='#16ab94',cs=[green,blue,gold,purple],row=(n,x)=>'<div class="row"><span>'+n+'</span><b>'+fmt(x)+'</b></div>',people=['N','C','NJ','YJ'],extra=''
+if(view===0){
+title='เงินจากโรงพยาบาลรัฐไปไหน'
+tree=node('MOPH ก่อนหัก',v[0]==null?null:gross,3,'คำนวณจากยอดที่มี',green,
+node('หักเข้า Saving',ded,1,'ดูยอดสะสม ›',gold,node('กบข. · GPF',v[4],1,'เงินออม',gold)+node('ทุนเรือนหุ้น',v[5],1,'ดูปันผล ต.ค. ›',purple))+
+node('MOPH สุทธิ',v[0],3,'เงินรับจริง ›',blue,node('ฝากสุทธิทุกแหล่ง',net,2,'สหกรณ์ 1 บัญชี ›',blue)),true)
+tip='เงินสุทธินำไปฝากสหกรณ์ได้ ยอดฝากแสดงตามที่บันทึกจริงในบัญชีเดียว ชีตไม่ได้ระบุว่าเงินฝากทั้งหมดมาจาก MOPH'
+if(range.some(r=>(r[0]!=null||r[5]!=null)&&(r[4]==null||r[0]==null)))tip+=' · บางเดือนยังขาดยอด MOPH หรือ กบข. ยอดก่อนหักจึงอาจไม่ครบ'
+}
+if(view===1){
+title='เงินออมสะสมถึง '+(m<0?'สิ้นปี '+y:label)
+tree=node('Saving',saving,0,'กลับไปดู MOPH ›',green,node('กบข.',bal[0],0,'สะสมตามชีต',gold)+node('ทุนเรือนหุ้น',bal[1],0,'ยอดสะสม',purple,node('ปันผล ต.ค.',m<0||m>=9?oct||null:null,3,m>=0&&m<9?'ยังไม่ถึงตุลาคม':back?'รวมกลับในทุนแล้วตามสูตร':'ดูในรายรับ ›',gold))+node('สหกรณ์',coop,2,'บัญชีเดียว · ดูส่วนแบ่ง ›',blue),true)
+tip='แสดงยอดสะสมตามชีต แยกจากรายรับงวดนี้ ปันผลใช้ยอด Dev เดือนตุลาคม'+(back?' ซึ่งสูตรสิ้นปีบวกกลับเข้าทุนเรือนหุ้นแล้ว':' โดยไม่บวกเข้าทุนเพิ่มเอง')
+extra=row('กบข. งวดนี้',v[4])+row('ทุนเรือนหุ้นงวดนี้',v[5])+row('ฝากสุทธิงวดนี้',net)
+}
+if(view===2){
+title='สหกรณ์ · บัญชีเดียว'
+tree=node('ยอดสะสมรวม',coop,1,'กลับไป Saving ›',blue,people.map((n,i)=>node(n,bal[i+2],2,(coop?(100*bal[i+2]/coop).toFixed(1)+'% · ':'')+'ส่วนของ '+n,cs[i])).join(''),true)
+tip='การโยกส่วนแบ่งระหว่างคนไม่เพิ่มยอดเงินในบัญชี เช่น ลด N และเพิ่ม NJ เท่ากัน ยอดฝากสุทธิเป็นศูนย์'
+extra='<h2>ความเคลื่อนไหว · '+label+'</h2>'+people.map((n,i)=>row(n,v[i+6])).join('')+row('ฝาก − ถอน สุทธิ',net)
+}
+if(view===3){
+title='รายรับของ Kritsada'
+tree=node('รายรับรวม',all,0,'ไม่รวมเงินฝาก',green,node('รายได้จากงาน',work,0,'ดู MOPH ›',blue,node('MOPH สุทธิ',v[0],0,'หลังหักเงินออม',green)+node('Private',v[1],3,'โรงพยาบาลเอกชน',blue))+node('ผลตอบแทน',sum(v.slice(2,4)),1,'ดูเงินออม ›',gold,node('ดอกเบี้ย',v[2],3,'ธนาคาร',gold)+node('เงินปันผล',v[3],1,'รวม Dev ทุกแหล่ง',purple)),true)
+tip='ยอด MOPH เป็นเงินหลังหัก กบข. และทุนเรือนหุ้นแล้ว จึงไม่หักซ้ำ'
+}
+$('out').innerHTML='<div class="tabs">'+['MOPH','Saving','สหกรณ์','รายรับรวม'].map((n,i)=>'<button class="'+(view===i?'on':'')+'" onclick="jump('+i+')">'+n+'</button>').join('')+'</div><section><nav><h2>'+title+'</h2><small>'+label+' · บาท</small></nav><div class="tree">'+tree+'</div><small>แตะกล่องเพื่อดูรายละเอียด · ขนาดจุดและความยาวแถบเทียบตามยอดเงิน · — ไม่มีข้อมูล</small><div class="tip">'+tip+'</div>'+extra+'</section>'+(view===3?'<section><h2>รายรับรายเดือน</h2><small>เลือกแท่งเพื่อดูเดือนนั้น กดซ้ำเพื่อดูทั้งปี</small><div class="chart">'+months.map((n,i)=>'<button class="'+(i===m?'sel':'')+'" title="'+fmt(d[i]?sum(d[i].slice(0,4)):null)+'" onclick="pick('+i+')"><div>'+colors.map((c,j)=>'<span style="background:'+c+';height:'+Math.max(0,(d[i]?.[j]||0)*100/peak)+'%"></span>').join('')+'</div>'+n+'</button>').join('')+'</div></section>':'')
+}
 if(typeof google!=='undefined'&&google.script?.run){
 $('box').hidden=true
 $('box').insertAdjacentHTML('beforebegin','<nav><small id="status"></small><button id="refresh">อ่านชีตใหม่</button></nav>')
